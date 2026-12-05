@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────
+# bz-bill 忽略清单
+# 执行口径：BZ reader 保密协议（D:\Obsidian\bz-reader\AGENTS.md 2026-11-24 硬规则）
+#   仓库里只放代码 + 工程配置 + manifest.json + README/LICENSE + Release notes。
+#   验证报告、过程截图、内部设计文档、台账、商店文案、密钥一律不进任何 git 仓库。
+# ─────────────────────────────────────────────────────────────
+
+# ── 依赖与构建产物 ──────────────────────────────────────────
+node_modules/
+dist/
+# esbuild 打出来的包，由源码构建，不进 git（manifest.json 才是源码）
+/main.js
+*.map
+
+# ── 覆盖率 / 日志 / 系统垃圾 ───────────────────────────────
+coverage/
+*.log
+*.err
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── 真实账单样本，绝不提交 ─────────────────────────────────
+samples/*
+!samples/README.md
+
+# ── 内部文档与过程产物（保密协议核心）───────────────────────
+# 内部设计文档、验收报告、过程截图、台账、商店文案 → 一律留在 D:\Obsidian\bz-private\
+AGENTS.md
+docs/*
+!docs/note-v*.md
+!docs/revoked.json
+# README 用的产品截图与图标是「对外素材」，不是内部文档，跟着仓库走
+!docs/images/
+!docs/images/**
+prototype/
+*.patch
+tmp/
+.scratch*
+
+# ── Obsidian 个人工作区状态，不跟仓库走 ─────────────────────
+.obsidian/
+
+# ── 密钥 / 凭据 / 环境变量，永不进 git ─────────────────────
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets/
+*.secrets.json
+
+# ── 编辑器 / 临时目录 ──────────────────────────────────────
+.vscode/
+.idea/

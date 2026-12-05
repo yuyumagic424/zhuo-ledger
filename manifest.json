@@ -1,0 +1,10 @@
+{
+  "id": "ob-personal-finance",
+  "name": "Zhuo Ledger",
+  "version": "1.0.2",
+  "minAppVersion": "1.8.7",
+  "description": "Independent personal finance and bookkeeping plugin based on bz bill.",
+  "author": "Zhuo",
+  "authorUrl": "https://github.com/yuyumagic424/zhuo-ledger",
+  "isDesktopOnly": false
+}
