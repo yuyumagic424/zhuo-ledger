@@ -6,9 +6,17 @@
 
 需要 Obsidian 1.8.7 或更新版本。此版本由 GitHub 發布，並未上架 Obsidian 社群插件目錄。
 
-1. 到 [Releases](https://github.com/yuyumagic424/zhuo-ledger/releases/latest) 下載 `zhuo-ledger-1.0.2.zip`，不必下載「Source code」。
-2. 解壓後，把整個 `ob-personal-finance` 資料夾放入目標筆記庫的 `.obsidian/plugins/`。請勿覆蓋原版 bz bill。
+1. 到 [Releases](https://github.com/yuyumagic424/zhuo-ledger/releases/latest) 下載 `zhuo-ledger-1.0.3.zip`，不必下載「Source code」。
+2. 解壓後，把整個 `zhuo-ledger` 資料夾放入目標筆記庫的 `.obsidian/plugins/`。請勿覆蓋原版 bz bill。
 3. 重新開啟 Obsidian，到「設定 → 第三方插件」，啟用 **Zhuo Ledger**。建議先用測試筆記庫，確認流程後再匯入正式帳單。
+
+## 已安裝 1.0.2 的升級方式
+
+1. 先備份筆記庫和舊插件資料夾，停用舊版 Zhuo Ledger，再關閉 Obsidian。
+2. 把新解壓的 `zhuo-ledger` 資料夾放入 `.obsidian/plugins/`。如果要保留設定，把舊插件資料夾 `ob-personal-finance` 裡的 `data.json` **複製**至新插件資料夾（如果有該檔案）。它可能含有 AI API 金鑰，請只在自己的筆記庫或私人備份中處理。
+3. 重開 Obsidian，只啟用新版。確認報表與設定如常後，可將停用的**舊插件資料夾**移出 `.obsidian/plugins/` 保留備份。不要同時啟用兩版。
+
+新版只改插件安裝資料夾及 ID，不改帳本位置。請勿改名或移動筆記庫**根目錄**中預設的 `ob-personal-finance` 帳本資料夾；若之前自訂帳本路徑，要保留舊 `data.json` 才能沿用該設定。若先前只下載、尚未安裝 1.0.2，直接用新版即可。
 
 ## 這版能做什麼
 
