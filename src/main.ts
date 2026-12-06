@@ -44,6 +44,7 @@ import {
   backupDirOf,
   inboxDirOf,
   normalizeDataRoot,
+  resolveDataRoot,
   storeDirOf,
 } from './platform/data-paths'
 import { moveRoot } from './platform/data-root-move'
@@ -318,9 +319,13 @@ export default class BzBillPlugin extends Plugin {
     await this.refreshViews()
   }
 
+  backupDir(): string {
+    return backupDirOf(this.settings.dataRoot)
+  }
+
   /** 备份账本到库内 zip */
   async backupNow(): Promise<BackupResult> {
-    return this.backupStore.create(this.storeDir(), backupDirOf(this.settings.dataRoot))
+    return this.backupStore.create(this.storeDir(), this.backupDir())
   }
 
   /**
@@ -766,6 +771,7 @@ export default class BzBillPlugin extends Plugin {
     const stored = (await this.loadData()) as Record<string, unknown> | null
     const migrated = stored === null ? {} : migrateLegacyAi(stored)
     this.settings = normalizeSettings(migrated)
+    this.settings.dataRoot = await resolveDataRoot(migrated.dataRoot, (path) => this.app.vault.adapter.exists(path))
     // 旧版「地址 + 密钥 + 模型」只迁一次：迁完立刻落盘，下次启动不再重复判断
     if (stored !== null && migrated !== stored) await this.saveSettings()
   }

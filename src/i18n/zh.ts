@@ -89,7 +89,7 @@ export const ZH = {
   'settings.keepRaw.name': '原始账单保留天数',
   'settings.keepRaw.desc': '超过这个天数的原始行会在启动时自动清理；已入库的账不受影响，待审批次不清理',
   'settings.attachmentDir.name': '票据附件目录',
-  'settings.attachmentDir.desc': '截图 / 收据原图保存在库内这个文件夹；账单详情页直接显示。留空用 bz-bill-attachments',
+  'settings.attachmentDir.desc': '截图 / 收据原图保存在库内这个文件夹；账单详情页直接显示。默认使用数据目录下的 attachments',
 
   // ── 设置页 · AI ─────────────────────────────────────────
   'settings.ai.note':
@@ -145,9 +145,9 @@ export const ZH = {
 
   // ── 设置页 · 账单信箱 ───────────────────────────────────
   'settings.inbox.enable.name': '启用自动导入',
-  'settings.inbox.enable.desc': '把支付宝/微信导出的 zip、App 导出的 csv、银行流水丢进下面的文件夹，写完后自动解析并移到「已导入」',
+  'settings.inbox.enable.desc': '把支持的账单文件放进库内 {path}/，写完后自动解析并移到「已导入」',
   'settings.inbox.dir.name': '收件箱路径',
-  'settings.inbox.dir.desc': '库内相对路径，桌面与手机一致。留空使用 bz-bill-inbox',
+  'settings.inbox.dir.desc': '库内相对路径，桌面与手机一致。默认使用数据目录下的 inbox',
   'settings.inbox.autoAi.name': '导入后自动跑 AI 认商户',
   'settings.inbox.autoAi.desc': '会消耗 token。不开的话，审核页仍可手动点「AI 认商户」',
   'settings.inbox.scan.name': '立即扫描一次',
@@ -192,13 +192,13 @@ export const ZH = {
   'settings.folder.default': '恢复默认',
   'settings.data.dir.confirmTitle': '搬动数据目录？',
   'settings.data.dir.confirmBody': '{from} → {to}，旧目录会被删除。',
-  'settings.data.dir.desc': '库内相对路径，点「选择」挑一个空文件夹；点确定后账本、备份、收件箱、附件会一起搬过去。留空用默认的 bz-bill',
+  'settings.data.dir.desc': '库内相对路径，点「选择」挑一个空文件夹；点确定后账本、备份、收件箱、附件会一起搬过去。选择库根时使用默认数据目录',
   'settings.data.dir.btn': '选择',
   'settings.data.dir.sub': '目录内自动分配：storage（账本）· backup（备份）· inbox（收件箱）· attachments（票据附件）',
   'settings.data.sameDir': '目录没变。',
   'settings.data.dirMigrated': '已把「{from}」里的文件搬进「{to}」。',
   'settings.data.backup.name': '备份账本',
-  'settings.data.backup.desc': '把账本打包成 zip 放进库内 bz-bill/backup/，可随 vault 同步或自己留存',
+  'settings.data.backup.desc': '把账本打包成 zip 放进库内 {path}/，可随笔记库同步或自己留存',
   'settings.data.backup.btn': '立即备份',
   'settings.data.backup.done': '已备份到 {path}（{size} KB）',
   'settings.data.backup.fail': '备份失败：{reason}',
@@ -215,7 +215,7 @@ export const ZH = {
   'settings.data.clear.btn': '清空',
   'settings.data.clear.confirm': '会删掉全部 {n} 笔账目和去重索引。重新导入同一份账单可以正常写回，但此操作不可撤销。',
   'settings.data.clear.done': '已清空 {n} 笔',
-  'settings.data.migrated': '旧账本已搬到库根 bz-bill/storage（{n} 个文件）',
+  'settings.data.migrated': '旧账本位置已更新（{n} 个文件）',
   'settings.data.migrateFail': '旧账本迁移失败，旧数据还在原处：{reason}',
 
   // ── 设置页 · 导入批次 ───────────────────────────────────

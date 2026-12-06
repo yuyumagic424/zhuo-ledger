@@ -33,6 +33,7 @@ import { confirmAction } from './confirm-modal'
 import { formatCents } from './format'
 import { Pane, type ShellHost } from './pane'
 import { ModelPickerModal } from './model-picker-modal'
+import { normalizeDataRoot } from '../platform/data-paths'
 import { folderLabel, pickFolder } from './folder-pick'
 import { renderAboutBar as renderReaderAboutBar } from './about-strip'
 
@@ -177,7 +178,7 @@ export function renderSettings(container: HTMLElement, plugin: BzBillPlugin): vo
   const inbox = settingsGroup(left, t('settings.section.inbox'), 'INBOX', 3)
   new Setting(inbox)
     .setName(t('settings.inbox.enable.name'))
-    .setDesc(t('settings.inbox.enable.desc'))
+    .setDesc(t('settings.inbox.enable.desc', { path: plugin.inboxDir() }))
     .addToggle((toggle) => {
       toggle.setValue(plugin.settings.inboxEnabled).onChange(async (value) => {
         plugin.settings.inboxEnabled = value
@@ -222,10 +223,10 @@ export function renderSettings(container: HTMLElement, plugin: BzBillPlugin): vo
   folderSetting(
     container,
     plugin,
-    new Setting(data).setName(t('settings.data.dir.name')).setDesc(folderLabel(plugin.settings.dataRoot || 'ob-personal-finance')),
+    new Setting(data).setName(t('settings.data.dir.name')).setDesc(folderLabel(plugin.settings.dataRoot)),
     plugin.settings.dataRoot,
     async (dir) => {
-      const to = dir || 'ob-personal-finance'
+      const to = normalizeDataRoot(dir)
       const ok = await confirmAction(plugin.app, {
         title: t('settings.data.dir.confirmTitle'),
         body: t('settings.data.dir.confirmBody', { from: plugin.settings.dataRoot, to }),
@@ -241,7 +242,7 @@ export function renderSettings(container: HTMLElement, plugin: BzBillPlugin): vo
 
   new Setting(data)
     .setName(t('settings.data.backup.name'))
-    .setDesc(t('settings.data.backup.desc'))
+    .setDesc(t('settings.data.backup.desc', { path: plugin.backupDir() }))
     .addButton((btn) => {
       btn.setButtonText(t('settings.data.backup.btn')).onClick(async () => {
         btn.setDisabled(true)

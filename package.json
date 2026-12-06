@@ -1,6 +1,6 @@
 {
   "name": "zhuo-ledger",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "description": "Independent personal finance and bookkeeping plugin for Obsidian.",

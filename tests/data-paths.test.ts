@@ -11,18 +11,30 @@ import {
   inboxDirOf,
   isScatteredLegacyDir,
   normalizeDataRoot,
+  resolveDataRoot,
   storeDirOf,
 } from '../src/platform/data-paths'
 
 describe('数据容器路径', () => {
-  it('默认把所有东西收进库根 bz-bill 一个目录', () => {
+  it('默认把所有东西收进库根 zhuo-ledger 一个目录', () => {
     const root = normalizeDataRoot('')
-    expect(root).toBe('ob-personal-finance')
-    expect(DEFAULT_DATA_ROOT).toBe('ob-personal-finance')
-    expect(storeDirOf(root)).toBe('ob-personal-finance')
-    expect(backupDirOf(root)).toBe('ob-personal-finance/backup')
-    expect(inboxDirOf(root)).toBe('ob-personal-finance/inbox')
-    expect(attachmentDirOf(root)).toBe('ob-personal-finance/attachments')
+    expect(root).toBe('zhuo-ledger')
+    expect(DEFAULT_DATA_ROOT).toBe('zhuo-ledger')
+    expect(storeDirOf(root)).toBe('zhuo-ledger')
+    expect(backupDirOf(root)).toBe('zhuo-ledger/backup')
+    expect(inboxDirOf(root)).toBe('zhuo-ledger/inbox')
+    expect(attachmentDirOf(root)).toBe('zhuo-ledger/attachments')
+  })
+
+  it('keeps an existing legacy directory without moving it, but gives fresh vaults the new name', async () => {
+    const oldExists = async (path: string) => path === 'ob-personal-finance'
+    expect(await resolveDataRoot(undefined, oldExists)).toBe('ob-personal-finance')
+    expect(await resolveDataRoot('', oldExists)).toBe('ob-personal-finance')
+    expect(await resolveDataRoot('/invalid', oldExists)).toBe('ob-personal-finance')
+    expect(await resolveDataRoot(undefined, async () => false)).toBe('zhuo-ledger')
+    expect(await resolveDataRoot('zhuo-ledger', oldExists)).toBe('zhuo-ledger')
+    expect(await resolveDataRoot('自訂帳本', oldExists)).toBe('自訂帳本')
+    expect(await resolveDataRoot('ob-personal-finance', async () => false)).toBe('ob-personal-finance')
   })
 
   it('换数据目录后四个子目录跟着走', () => {

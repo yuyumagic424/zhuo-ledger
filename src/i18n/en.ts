@@ -89,7 +89,7 @@ export const EN: Record<MsgKey, string> = {
   'settings.keepRaw.name': 'Keep raw bills for (days)',
   'settings.keepRaw.desc': 'Raw rows older than this are cleaned up on startup. Committed entries are untouched; batches still waiting for review are never cleaned.',
   'settings.attachmentDir.name': 'Attachment folder',
-  'settings.attachmentDir.desc': 'Screenshots and receipt images are stored here inside the vault and shown on the bill detail page. Leave empty for bz-bill-attachments.',
+  'settings.attachmentDir.desc': 'Screenshots and receipt images are stored here inside the vault and shown on the bill detail page. The default is the attachments subfolder of the data folder.',
 
   // ── settings · AI ───────────────────────────────────────
   'settings.ai.note':
@@ -147,9 +147,9 @@ export const EN: Record<MsgKey, string> = {
 
   // ── settings · inbox ────────────────────────────────────
   'settings.inbox.enable.name': 'Enable auto import',
-  'settings.inbox.enable.desc': 'Drop Alipay / WeChat exports, app CSVs or bank statements into the folder below; they are parsed and moved to "imported" once written.',
+  'settings.inbox.enable.desc': 'Drop supported bill files into {path}/ inside the vault; they are parsed and moved to "imported" once written.',
   'settings.inbox.dir.name': 'Inbox folder',
-  'settings.inbox.dir.desc': 'Vault-relative path, same on desktop and mobile. Leave empty for bz-bill-inbox.',
+  'settings.inbox.dir.desc': 'Vault-relative path, same on desktop and mobile. The default is the inbox subfolder of the data folder.',
   'settings.inbox.autoAi.name': 'Run AI merchant matching after import',
   'settings.inbox.autoAi.desc': 'Costs tokens. If off, you can still press "AI match merchants" on the review pane.',
   'settings.inbox.scan.name': 'Scan now',
@@ -194,13 +194,13 @@ export const EN: Record<MsgKey, string> = {
   'settings.folder.default': 'Default',
   'settings.data.dir.confirmTitle': 'Move the data folder?',
   'settings.data.dir.confirmBody': '{from} -> {to}. The old folder will be removed.',
-  'settings.data.dir.desc': 'Vault-relative path. Use Choose to pick an empty folder; your ledger, backups, inbox and attachments move with it. Leave empty for bz-bill.',
+  'settings.data.dir.desc': 'Vault-relative path. Use Choose to pick an empty folder; your ledger, backups, inbox and attachments move with it. Choosing the vault root uses the default data folder.',
   'settings.data.dir.btn': 'Choose',
   'settings.data.dir.sub': 'Subfolders are allocated inside: storage (ledger), backup, inbox, attachments.',
   'settings.data.sameDir': 'Folder unchanged.',
   'settings.data.dirMigrated': 'Moved files from "{from}" into "{to}".',
   'settings.data.backup.name': 'Back up ledger',
-  'settings.data.backup.desc': 'Zips the ledger into bz-bill/backup/ inside the vault, so it syncs with the vault or stays for your own keeping.',
+  'settings.data.backup.desc': 'Zips the ledger into {path}/ inside the vault, so it syncs with the vault or stays for your own keeping.',
   'settings.data.backup.btn': 'Back up now',
   'settings.data.backup.done': 'Backed up to {path} ({size} KB)',
   'settings.data.backup.fail': 'Backup failed: {reason}',
@@ -217,7 +217,7 @@ export const EN: Record<MsgKey, string> = {
   'settings.data.clear.btn': 'Clear',
   'settings.data.clear.confirm': 'Deletes all {n} entries and the dedup index. Importing the same bill again writes them back, but this cannot be undone.',
   'settings.data.clear.done': 'Cleared {n} entries',
-  'settings.data.migrated': 'Old ledger moved to bz-bill/storage ({n} files)',
+  'settings.data.migrated': 'Updated the old ledger location ({n} files)',
   'settings.data.migrateFail': 'Could not move the old ledger; it is still in its original folder: {reason}',
 
   // ── settings · import batches ───────────────────────────

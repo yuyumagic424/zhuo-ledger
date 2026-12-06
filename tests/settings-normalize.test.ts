@@ -74,11 +74,11 @@ describe('坏输入夹回默认', () => {
     expect(normalizeSettings({ inboxDir: '账单/信箱' }).inboxDir).toBe('账单/信箱')
   })
 
-  it('数据容器：坏值回 ob-personal-finance，合法值原样保留', () => {
-    expect(normalizeSettings({}).dataRoot).toBe('ob-personal-finance')
+  it('数据容器：坏值回 zhuo-ledger，合法值原样保留', () => {
+    expect(normalizeSettings({}).dataRoot).toBe('zhuo-ledger')
     expect(normalizeSettings({ dataRoot: '账单/数据' }).dataRoot).toBe('账单/数据')
     for (const bad of ['/', '../outside', '.hidden', 'C:\\账单', 'a//b']) {
-      expect(normalizeSettings({ dataRoot: bad }).dataRoot).toBe('ob-personal-finance')
+      expect(normalizeSettings({ dataRoot: bad }).dataRoot).toBe('zhuo-ledger')
     }
   })
 
